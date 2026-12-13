@@ -278,8 +278,6 @@ _US_EAST_1_CATALOG: list[tuple[str, frozenset[ReasoningEffort] | None]] = [
     ("openai.gpt-5.6-sol", _ALL),
     ("openai.gpt-5.6-terra", _ALL),
     # 5.4/5.5 reject `max` but do take none+xhigh (undocumented).
-    ("openai.gpt-5.5", _NO_MAX),
-    ("openai.gpt-5.4", _NO_MAX),
     # Genuinely three-level: none/xhigh/max all 400.
     ("openai.gpt-oss-20b", _LMH),
     ("openai.gpt-oss-120b", _LMH),

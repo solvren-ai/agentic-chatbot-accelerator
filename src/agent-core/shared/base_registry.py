@@ -30,6 +30,7 @@ from .base_constants import (
     RETRIEVE_FROM_KB_PREFIX,
 )
 from .kb_types import RetrievalConfiguration
+from .lease_vs_purchase import lease_vs_purchase
 
 if TYPE_CHECKING:
     from botocore.client import BaseClient
@@ -535,6 +536,7 @@ TOOL_FACTORY_MAP = {
     # Neither tool is configurable; ignore any toolParameters instead of failing
     # the whole agent build on an unexpected keyword.
     "web_search": lambda **_: web_search,
+    "lease_vs_purchase": lambda **_: lease_vs_purchase,
 }
 
 

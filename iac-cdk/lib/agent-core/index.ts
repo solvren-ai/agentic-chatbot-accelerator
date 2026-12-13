@@ -567,6 +567,15 @@ export class AcaAgentCoreContainer extends Construct {
                     `arn:aws:bedrock:${cdk.Aws.REGION}:${cdk.Aws.ACCOUNT_ID}:*`,
                 ],
             }),
+            // The web_search tool calls Nova with the nova_grounding system tool,
+            // which is authorised separately from InvokeModel. The ARN has no region.
+            new PolicyStatement({
+                sid: "BedrockWebGrounding",
+                actions: ["bedrock:InvokeTool"],
+                resources: [
+                    `arn:aws:bedrock::${cdk.Aws.ACCOUNT_ID}:system-tool/amazon.nova_grounding`,
+                ],
+            }),
             // Bedrock Mantle inference: models on the bedrock-mantle endpoint
             // (the OSS tail + newest Claude) are reached via CreateInference on
             // the `project` resource type — a distinct action namespace that the

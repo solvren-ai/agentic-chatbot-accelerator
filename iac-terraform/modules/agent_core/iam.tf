@@ -138,6 +138,14 @@ data "aws_iam_policy_document" "agentcore_execution" {
     ]
   }
 
+  # The web_search tool calls Nova with the nova_grounding system tool, which is
+  # authorised separately from InvokeModel. The ARN has no region.
+  statement {
+    sid       = "BedrockWebGrounding"
+    actions   = ["bedrock:InvokeTool"]
+    resources = ["arn:aws:bedrock::${data.aws_caller_identity.current.account_id}:system-tool/amazon.nova_grounding"]
+  }
+
   # Bedrock Mantle inference: models on the bedrock-mantle endpoint (the OSS
   # tail + newest Claude) are reached via CreateInference on the `project`
   # resource type — a distinct action namespace that the bedrock:InvokeModel

@@ -18,6 +18,7 @@ from shared.utils import (
     enrich_trajectory,
     get_uvicorn_host,
     silence_health_probe_logs,
+    with_current_date,
 )
 from src.data_source import parse_configuration
 from src.factory import create_orchestrator
@@ -359,7 +360,7 @@ async def _handle_voice_mode(
     voice_agent = BidiAgent(
         model=sonic_model,
         tools=tools + [stop_conversation],
-        system_prompt=configuration.instructions,
+        system_prompt=with_current_date(configuration.instructions),
         session_manager=session_manager,
     )
 
@@ -457,7 +458,7 @@ async def voice_chat(websocket: WebSocket):
     voice_agent = BidiAgent(
         model=sonic_model,
         tools=tools + [stop_conversation],
-        system_prompt=configuration.instructions,
+        system_prompt=with_current_date(configuration.instructions),
         session_manager=session_manager,
     )
 

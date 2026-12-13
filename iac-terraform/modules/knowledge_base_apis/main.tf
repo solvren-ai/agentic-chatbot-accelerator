@@ -302,7 +302,7 @@ resource "aws_lambda_function" "kb_resolver" {
         DATA_BUCKET_ARN              = var.data_bucket_arn
         START_PIPELINE_QUEUE_ARN     = var.queue_start_pipeline_arn
         STACK_NAME                   = var.stack_tag
-        ENV_PREFIX                   = var.environment_tag != "" ? var.environment_tag : "_tag"
+        ENV_PREFIX                   = var.environment_tag != "" ? lower(var.environment_tag) : "missing"
         REGION_NAME                  = data.aws_region.current.id
       },
       local.use_oss ? { COLLECTION_ID = var.collection_id } : {}

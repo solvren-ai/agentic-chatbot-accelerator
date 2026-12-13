@@ -51,6 +51,10 @@ EVENTS_CLIENT = boto3.client("events")
 AWS_REGION = os.environ["AWS_DEFAULT_REGION"]
 AWS_ACCOUNT = boto3.client("sts").get_caller_identity().get("Account")
 ENV_PREFIX = os.environ["ENV_PREFIX"]
+# Before ENV_PREFIX was derived from config.prefix, deployments whose prefix
+# produced no Environment tag condition used "_tag" here and tagged their
+# UI-created knowledge bases with it. Keep matching it so those stay listed.
+ENV_TAG_VALUES = {ENV_PREFIX.lower(), "_tag"}
 DOCUMENT_TABLE_NAME = os.environ.get("DOCUMENT_TABLE_NAME")
 STACK_NAME = os.environ.get("STACK_NAME", "aca")
 DATA_BUCKET_ARN = os.environ["DATA_BUCKET_ARN"]
@@ -99,7 +103,7 @@ def list_knowledge_bases(user_id: str) -> Sequence[Mapping]:
             if (
                 kb["status"] == "ACTIVE"
                 and tags.get("Stack", "missing").lower() == STACK_NAME.lower()
-                and tags.get("Environment", "missing").lower() == ENV_PREFIX
+                and tags.get("Environment", "missing").lower() in ENV_TAG_VALUES
                 and (created_by in ("Admin", user_id))
             ):
                 kb_match = KnowledgeBase(
@@ -484,7 +488,7 @@ def create_knowledge_base(user_id: str, kbName: str, props: str) -> Dict:
             if (
                 kb["name"] == parsed_props.name
                 and tags.get("Stack", "missing").lower() == STACK_NAME.lower()
-                and tags.get("Environment", "missing").lower() == ENV_PREFIX
+                and tags.get("Environment", "missing").lower() in ENV_TAG_VALUES
                 and created_by == user_id
             ):
                 logger.warning(

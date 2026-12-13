@@ -655,6 +655,12 @@ class BaseAgentFactory:
                     params, available_tools, logger, context_name
                 )
                 initialized_tools.append(tool)
+            elif tool_name in available_tools:
+                initialized_tools.append(
+                    BaseAgentFactory.initialize_standard_tool(
+                        tool_name, params, available_tools, logger, context_name
+                    )
+                )
             else:
                 warning_msg = f"Unknown tool '{tool_name}'"
                 if context_name:

@@ -14,6 +14,7 @@ from shared.base_constants import RETRIEVE_FROM_KB_PREFIX
 from shared.base_factory import BaseAgentFactory
 from shared.mcp_client import MCPClientManager
 from shared.sigv4_auth import SigV4HTTPXAuth
+from shared.utils import with_current_date
 from strands import Agent
 from strands.hooks.events import (
     AfterModelCallEvent,
@@ -70,7 +71,7 @@ def create_orchestrator(
 
     agent = Agent(
         model=model,
-        system_prompt=configuration.instructions,
+        system_prompt=with_current_date(configuration.instructions),
         tools=_initialize_tools(configuration, mcp_client_manager, logger),
         callback_handler=None,
         conversation_manager=BaseAgentFactory.create_conversation_manager(

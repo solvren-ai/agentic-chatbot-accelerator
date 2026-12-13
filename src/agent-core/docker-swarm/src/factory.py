@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 from shared.base_constants import RETRIEVE_FROM_KB_PREFIX
 from shared.base_factory import BaseAgentFactory
 from shared.mcp_client import MCPClientManager
+from shared.utils import with_current_date
 from strands import Agent
 from strands.hooks import AfterToolCallEvent, BeforeToolCallEvent
 from strands.multiagent import Swarm
@@ -145,7 +146,7 @@ def _create_agent_from_definition(
         agent_id=agent_def.name,
         name=agent_def.name,
         model=model,
-        system_prompt=agent_def.instructions,
+        system_prompt=with_current_date(agent_def.instructions),
         tools=tools,
         callback_handler=None,
         conversation_manager=BaseAgentFactory.create_conversation_manager(

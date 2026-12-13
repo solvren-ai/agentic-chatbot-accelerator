@@ -8,6 +8,7 @@
 import logging
 import os
 import re
+from datetime import datetime, timezone
 from typing import Optional
 
 from pydantic import BaseModel, ValidationError
@@ -178,3 +179,20 @@ def enrich_trajectory(trajectory_session, tool_executions: dict, log) -> dict:
     except Exception as e:
         log.warning(f"Failed to enrich trajectory: {e}", extra={"error": str(e)})
         return trajectory_session
+
+
+def with_current_date(instructions: str) -> str:
+    """Append today's date to an agent's system prompt.
+
+    Models don't know the current date: without it they search for stale years
+    and miscount time to deadlines. Agents are built per session, so each
+    conversation gets a fresh date.
+
+    Args:
+        instructions (str): The configured system prompt.
+
+    Returns:
+        str: The system prompt followed by today's UTC date.
+    """
+    today = datetime.now(timezone.utc)
+    return f"{instructions}\n\nToday's date is {today:%A}, {today:%B} {today.day}, {today.year} (UTC)."

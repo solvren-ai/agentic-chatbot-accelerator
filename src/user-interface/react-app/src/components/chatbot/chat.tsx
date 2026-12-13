@@ -36,10 +36,9 @@ import { apiClient } from "../../common/api-client";
  * input without sending.
  */
 const STARTER_PROMPTS: { id: string; key: string }[] = [
-    { id: "summarize", key: "CHATBOT.PLAYGROUND.STARTER_SUMMARIZE" },
-    { id: "explain", key: "CHATBOT.PLAYGROUND.STARTER_EXPLAIN" },
-    { id: "draft", key: "CHATBOT.PLAYGROUND.STARTER_DRAFT" },
-    { id: "brainstorm", key: "CHATBOT.PLAYGROUND.STARTER_BRAINSTORM" },
+    { id: "lease-vs-buy", key: "CHATBOT.PLAYGROUND.STARTER_LEASE_VS_BUY" },
+    { id: "space", key: "CHATBOT.PLAYGROUND.STARTER_SPACE" },
+    { id: "leverage", key: "CHATBOT.PLAYGROUND.STARTER_LEVERAGE" },
 ];
 
 /**
@@ -893,7 +892,7 @@ export default function Chat(props: { sessionId?: string; initialAgentRuntimeId?
                                 {agentsAvailable && (
                                     <SupportPromptGroup
                                         ariaLabel={t("CHATBOT.PLAYGROUND.STARTERS_ARIA")}
-                                        alignment="horizontal"
+                                        alignment="vertical"
                                         onItemClick={({ detail }) => {
                                             const starter = STARTER_PROMPTS.find(
                                                 (s) => s.id === detail.id,

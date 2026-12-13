@@ -64,10 +64,11 @@ i18n.use(initReactI18next).init({
                 "CHATBOT.PLAYGROUND.THINKING_LABEL": "Reasoning",
                 // T3 — Support prompts (empty-state starters)
                 "CHATBOT.PLAYGROUND.STARTERS_ARIA": "Suggested prompts",
-                "CHATBOT.PLAYGROUND.STARTER_SUMMARIZE": "Summarize a document",
-                "CHATBOT.PLAYGROUND.STARTER_EXPLAIN": "Explain a concept simply",
-                "CHATBOT.PLAYGROUND.STARTER_DRAFT": "Draft an email",
-                "CHATBOT.PLAYGROUND.STARTER_BRAINSTORM": "Brainstorm ideas for a project",
+                "CHATBOT.PLAYGROUND.STARTER_LEASE_VS_BUY": "Should we buy or lease?",
+                "CHATBOT.PLAYGROUND.STARTER_SPACE":
+                    "How much office space do 60 employees need with a hybrid schedule?",
+                "CHATBOT.PLAYGROUND.STARTER_LEVERAGE":
+                    "Our lease expires in 14 months. When should we start negotiating?",
                 // T4 — Response regeneration
                 "CHATBOT.PLAYGROUND.REGENERATE": "Regenerate response",
                 // T5 — Artifact previews (structured output + sources)

@@ -1,1 +1,1 @@
-export const CHATBOT_NAME = "Agentic Chatbot Accelerator";
+export const CHATBOT_NAME = "Hughes Marino AI Concierge";

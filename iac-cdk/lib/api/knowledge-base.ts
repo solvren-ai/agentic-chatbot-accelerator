@@ -110,7 +110,11 @@ export class KnowledgeBaseOps extends Construct {
                     DATA_BUCKET_ARN: props.dataBucket.bucketArn,
                     START_PIPELINE_QUEUE_ARN: props.queueStartPipeline.queueArn,
                     STACK_NAME: transformedTags.Stack || "aca",
-                    ENV_PREFIX: transformedTags.Environment || "_tag",
+                    // Must equal the Environment tag bin/aca.ts puts on the KB (config.prefix),
+                    // or listKnowledgeBases filters the CDK KB out. getTagConditions() omits
+                    // Environment when the prefix is "aca", so it can't be the source here.
+                    // "missing" matches the resolver's default for an untagged KB (no prefix).
+                    ENV_PREFIX: props.config.prefix ? props.config.prefix.toLowerCase() : "missing",
                     REGION_NAME: cdk.Aws.REGION,
                 },
                 runtime: props.shared.pythonRuntime,
